@@ -1,0 +1,32 @@
+[Version]
+Signature="$Windows NT$"
+Class=USBDevice
+ClassGuid={88BAE032-5A81-49F0-BC3D-A4FF138216D6}
+Provider=%ManufacturerName%
+CatalogFile=ds3bridge.cat
+DriverVer=12/15/2026,1.0.0.0
+PnpLockdown=1
+
+[Manufacturer]
+%ManufacturerName%=DS3Bridge,NTamd64
+
+[DS3Bridge.NTamd64]
+%DeviceName%=DS3Bridge_Install, USB\VID_054C&PID_0268
+
+[DS3Bridge_Install]
+Include=winusb.inf
+Needs=WINUSB.NT
+
+[DS3Bridge_Install.Services]
+Include=winusb.inf
+Needs=WINUSB.NT.Services
+
+[DS3Bridge_Install.HW]
+AddReg=DS3Bridge_AddReg
+
+[DS3Bridge_AddReg]
+HKR,,DeviceInterfaceGUIDs,0x10000,"{4C3C7E7B-9A8F-4E3E-9D0B-5B1E9E2F6D21}"
+
+[Strings]
+ManufacturerName="DS3Bridge"
+DeviceName="DS3Bridge USB Gamepad"

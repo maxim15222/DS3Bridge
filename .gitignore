@@ -1,0 +1,27 @@
+# Build outputs
+**/bin/
+**/obj/
+publish/
+dist/
+.vs/
+.idea/
+*.user
+
+# Local SDKs, reference sources and diagnostics
+.tools/
+
+# Local logs, traces and test captures
+logs/
+
+# Local development/install helpers (not part of the public build)
+tools/
+
+# Private signing material
+*.pfx
+*.p12
+*.snk
+*.key
+
+# Third-party installers (download with scripts/fetch-prerequisites.ps1)
+installers/*.msi
+installers/*.exe
